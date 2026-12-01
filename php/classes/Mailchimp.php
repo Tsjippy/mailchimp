@@ -638,7 +638,11 @@ class Mailchimp
         //catch exception
         catch (\GuzzleHttp\Exception\ClientException $e) {
             $result = json_decode($e->getResponse()->getBody()->getContents());
-            return $result->detail . "<pre>" . print_r($result->errors, true) . "</pre>";
+            $errorResult = $result->detail;
+
+            if(isset($result->errors)) {
+                $errorResult .= "<pre>" . print_r($result->errors, true) . "</pre>";
+            }
         } catch (\Exception $e) {
             $errorResult = $e->getMessage();
             TSJIPPY\printArray($errorResult);
