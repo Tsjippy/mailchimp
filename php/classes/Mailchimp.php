@@ -230,9 +230,9 @@ class Mailchimp
      * Add someone to the audience of Mailchimp
      *
      * @param    array    $mergeFields    The extra data for the user
-     * @param    string    $email            Optional email adres to use, default current users e-mail
+     * @param    string   $email          Optional email adres to use, default current users e-mail
      *
-     * @return    array|string    The result or error
+     * @return    array|string            The result or error
      */
     public function subscribeMember($mergeFields, $email = '')
     {
@@ -595,7 +595,7 @@ class Mailchimp
      * Store in transient for 24 hours as this is a slow action
      *
      * @param    string            $type    The Segment type one of "all", "saved", "static", or "fuzzy"
-     * @return    array|string            Segments array or error string
+     * @return   array|string|WP_Error      Segments array or error string
      */
     public function getSegments($type = 'saved')
     {
@@ -643,17 +643,18 @@ class Mailchimp
             if(isset($result->errors)) {
                 $errorResult .= "<pre>" . print_r($result->errors, true) . "</pre>";
             }
+            return $errorResult;
         } catch (\Exception $e) {
             $errorResult = $e->getMessage();
             TSJIPPY\printArray($errorResult);
-            return $errorResult;
+            return new \WP_Error('mailchimp', $errorResult);
         }
     }
 
     /**
      * Get an array of templates
      *
-     * @return    array|string    Templates or error string
+     * @return   array|string|WP_Error    Templates or error string
      */
     public function getTemplates()
     {
@@ -678,11 +679,11 @@ class Mailchimp
             $result = json_decode($e->getResponse()->getBody()->getContents());
             $errorResult = $result->detail . "<pre>" . print_r($result->errors, true) . "</pre>";
             TSJIPPY\printArray($errorResult);
-            return $errorResult;
+            return new \WP_Error('mailchimp', $errorResult);
         } catch (\Exception $e) {
             $errorResult = $e->getMessage();
             TSJIPPY\printArray($errorResult);
-            return $errorResult;
+            return new \WP_Error('mailchimp', $errorResult);
         }
     }
 
@@ -735,7 +736,7 @@ class Mailchimp
         } catch (\Exception $e) {
             $errorResult = $e->getMessage();
             TSJIPPY\printArray($errorResult);
-            return $errorResult;
+            return new \WP_Error('mailchimp', $errorResult);
         }
     }
 
@@ -779,7 +780,7 @@ class Mailchimp
         } catch (\Exception $e) {
             $errorResult = $e->getMessage();
             TSJIPPY\printArray($errorResult);
-            return $errorResult;
+            return new \WP_Error('mailchimp', $errorResult) ;
         }
 
         return $response;

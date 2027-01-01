@@ -22,6 +22,12 @@ function blockAssets()
 add_action('init',  __NAMESPACE__ . '\blockInit');
 function blockInit()
 {
+    // Register all js blocks
+    $manifestPath   = __DIR__ . '/build/blocks-manifest.php';
+    $buildPath      = __DIR__ . '/build';
+
+    wp_register_block_types_from_metadata_collection( $buildPath, $manifestPath );
+    
     // shows a mailchimp campaign on the page
     register_block_type(
         'tsjippy-mailchimp/show-campaign',

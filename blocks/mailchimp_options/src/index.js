@@ -7,9 +7,7 @@ import {
 import { useSelect } from "@wordpress/data";
 import { PluginDocumentSettingPanel } from "@wordpress/editor";
 import { useEntityProp } from "@wordpress/core-data";
-import { useState, useEffect } from "@wordpress/element";
 import apiFetch from "@wordpress/api-fetch";
-import { addQueryArgs } from "@wordpress/url";
 
 const mailchimpIcon = () => {
   return (

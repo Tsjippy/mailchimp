@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "tsjippy-mailchimp/subscribe",
+  "version": "0.1.0",
+  "title": "Subscribe to Mailchimp",
+  "category": "form-blocks",
+  "icon": "forms",
+  "description": "Add this to auto-subscribe to Mailchimp when the form is submitted.",
+  "example": {},
+  "supports": {
+    "html": false
+  },
+  "textdomain": "tsjippy",
+  "editorScript": "file:./index.js",
+  "attributes": {
+    "firstName": {
+      "type": "string",
+      "default": ""
+    },
+    "lastname": {
+      "type": "string",
+      "default": ""
+    },
+    "email": {
+      "type": "string",
+      "default": ""
+    },
+    "phonenumber": {
+      "type": "string",
+      "default": ""
+    },
+    "birthday": {
+      "type": "string",
+      "default": ""
+    },
+    "address": {
+      "type": "string",
+      "default": ""
+    }
+  }
+}
