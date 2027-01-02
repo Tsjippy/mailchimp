@@ -2,13 +2,18 @@
 ## [Unreleased] - yyyy-mm-dd
 
 ### Added
-- subscribe to mailchimp formblock
 
 ### Changed
 
 ### Fixed
 
 ### Updated
+
+## [10.8.9] - 2027-01-02
+
+
+### Added
+- subscribe to mailchimp formblock
 
 ## [10.8.8] - 2027-01-01
 
